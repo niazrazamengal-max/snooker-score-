@@ -1,0 +1,11 @@
+
+{
+  "name": "Niaz Raza Mengal - Snooker Score Board",
+  "short_name": "Snooker Score",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f4ef",
+  "theme_color": "#07523e",
+  "orientation": "portrait"
+}
