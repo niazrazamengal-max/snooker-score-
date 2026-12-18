@@ -193,5 +193,12 @@ button:focus-visible,input:focus-visible{outline:3px solid #d5a91e;outline-offse
  render();
 })();
 </script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
 </body>
 </html>
