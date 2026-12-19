@@ -21,8 +21,8 @@ function pot(ball){if(f.setup||f.ended||f.active===null)return;let i=f.active;
  else if(f.phase==="colour-choice"){if(ball[0]==="Red")return;f.scores[i]+=ball[1];f.break+=ball[1];log(nm(i),ball[0]+" Ball",ball[1],f.scores[i]);if(f.reds>0)f.phase="reds";else{f.phase="final-colours";f.finalIndex=0}}
  else if(f.phase==="final-colours"){let expected=seq[f.finalIndex];if(!expected||ball[0]!==expected[0])return;f.scores[i]+=ball[1];f.break+=ball[1];log(nm(i),ball[0]+" Ball",ball[1],f.scores[i]);if(f.finalIndex===5)finish(i);else f.finalIndex++}
  save();draw()}
-function miss(){if(f.active===null||f.ended)return;let i=f.active;closeBreak(i);log(nm(i),"Miss",0,f.scores[i],"miss");f.active=null;if(f.reds>0&&f.phase==="colour-choice")f.phase="reds";save();draw()}
-function foul(points){if(f.active===null||f.ended)return;let i=f.active,j=1-i;f.scores[j]+=points;log(nm(i),"Foul · "+points+" points",points,f.scores[j],"foul");closeBreak(i);f.active=null;if(f.reds>0&&f.phase==="colour-choice")f.phase="reds";save();draw()}
+function miss(){if(f.active===null||f.ended)return;let i=f.active;closeBreak(i);log(nm(i),"Miss",0,f.scores[i],"miss");f.active=null;if(f.phase==="deciding-black")f.decidingFor=1-i;else if(f.reds>0&&f.phase==="colour-choice")f.phase="reds";save();draw()}
+function foul(points){if(f.active===null||f.ended)return;let i=f.active,j=1-i;f.scores[j]+=points;log(nm(i),"Foul · "+points+" points",points,f.scores[j],"foul");closeBreak(i);f.active=null;if(f.phase==="deciding-black")f.decidingFor=j;else if(f.reds>0&&f.phase==="colour-choice")f.phase="reds";save();draw()}
 function choose(i){if(f.setup||f.ended)return;if(f.phase==="deciding-black"&&i!==f.decidingFor)return;if(f.active===i)return;if(f.active!==null){closeBreak(f.active);if(f.reds>0&&f.phase==="colour-choice")f.phase="reds"}f.active=i;save();draw()}
 function modes(){root.style.display="none";century.classList.remove("century-visible");chooser.style.display="flex"}
 function open(to){chooser.style.display="none";if(to==="century"){root.style.display="none";century.classList.add("century-visible")}else{century.classList.remove("century-visible");root.style.display="block";draw()}}
