@@ -1,9 +1,10 @@
-const CACHE_NAME = "snooker-score-v2";
+const CACHE_NAME = "snooker-score-v3";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json"
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
