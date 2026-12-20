@@ -198,7 +198,6 @@ button:focus-visible,input:focus-visible{outline:3px solid #d5a91e;outline-offse
  }catch(e){}
  const $=id=>document.getElementById(id);
  const name=i=>s.names[i].trim()||defaults[i];
- const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(s))}catch(e){}};
  function renderEditor(){
   $("editor").innerHTML=Array.from({length:s.count},(_,i)=>`<label>P${i+1} NAME<input type="text" maxlength="18" autocomplete="off" data-name="${i}" value="${esc(s.names[i])}"></label>`).join("")+
