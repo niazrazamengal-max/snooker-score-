@@ -221,6 +221,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #d5a91e;outline-offse
   renderRecords();
   save();
  }
+ function esc(value){return String(value==null?"":value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
  function weekKey(value){const d=new Date(value);d.setHours(0,0,0,0);const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
  function weekLabel(key){const d=new Date(key+"T12:00:00");const end=new Date(d);end.setDate(end.getDate()+6);return d.toLocaleDateString()+" – "+end.toLocaleDateString()}
  let recordTab="saved";
