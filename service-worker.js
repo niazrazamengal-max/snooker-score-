@@ -1,9 +1,9 @@
-const CACHE_NAME = "snooker-score-v3";
+const CACHE_NAME = "snooker-score-v4";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",
   "./icon-512.png"
 ];
 
